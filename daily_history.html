@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This Day in Dodgers History</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive demo for exploring what happened on this day in Dodgers history.">
+<link rel="stylesheet" href="dodgers.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <div class="logo-text">History of the Los Angeles Dodgers</div>
+    <nav class="main-nav" aria-label="Main">
+  <a href="index.html">Home</a>
+  <a href="brooklyn.html">Team Origins</a>
+  <a href="move_to_la.html">Move to LA</a>
+  <a href="milestones.html">Milestones</a>
+  <div class="nav-item has-submenu">
+    <a href="players.html">Players</a>
+    <ul class="submenu">
+      <li><a href="players.html#jackie">Jackie Robinson</a></li>
+      <li><a href="players.html#koufax">Sandy Koufax</a></li>
+      <li><a href="players.html#fernando">Fernando Valenzuela</a></li>
+      <li><a href="players.html#kershaw">Clayton Kershaw</a></li>
+    </ul>
+  </div>
+  <a href="gallery.html">Gallery</a>
+  <a href="daily_history.html">This Day</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="faq.html">FAQ</a>
+  <a href="events.html">Events</a>
+  <a href="site_map.html">Site Map</a>
+</nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a> › This Day in History
+  </nav>
+
+
+<div class="layout-grid">
+  <aside class="left-nav">
+    <h3>This Day</h3>
+    <ul>
+      <li><a href="#interactive">Interactive Date Picker</a></li>
+      <li><a href="#examples">Example Dates</a></li>
+    </ul>
+  </aside>
+  <section class="main-card">
+    <h1>This Day in Dodgers History</h1>
+    <h2 id="interactive">Pick a Date (Demo)</h2>
+    <label for="history-date">Choose a date:</label>
+    <input type="date" id="history-date" name="history-date">
+    <div style="margin-top:0.6rem;padding:0.6rem;border-radius:8px;background:#f7f9fc;border:1px solid #e1e5ee;">
+      <strong>Fact: </strong><span id="history-output">Select a date to see if we have a demo entry.</span>
+    </div>
+    <script>
+      (function() {
+        const examples = {
+          "1947-04-15": "Jackie Robinson debuts for the Brooklyn Dodgers.",
+          "1955-10-04": "Brooklyn Dodgers win their first World Series.",
+          "1962-04-10": "Dodger Stadium officially opens."
+        };
+        const input = document.getElementById('history-date');
+        const out = document.getElementById('history-output');
+        if (input && out) {
+          input.addEventListener('change', function() {
+            const value = input.value;
+            out.textContent = examples[value] || "No demo entry stored for this date. Use external resources to build a full list.";
+          });
+        }
+      })();
+    </script>
+    <h2 id="examples">Example Data Source</h2>
+    <p>In a production site, this feature could be powered by a JSON file or database of historical events. For the course project, documenting three to ten key dates is usually enough to demonstrate the concept.</p>
+  </section>
+  <aside class="right-rail">
+    <h3>Accessibility Note</h3>
+    <p>An accessible alternative is to present a static list of dates and events in a table or list for screen readers.</p>
+  </aside>
+</div>
+
+
+
+<footer class="site-footer">
+  &copy; <span id="year"></span> History of the Los Angeles Dodgers — Educational Project.
+  <br>
+  <!-- 11/25/25 D.Martin NEW: Best viewed note (TABLE 0 #17) -->
+  Best viewed in the latest versions of Chrome, Firefox, or Edge.
+  <br>
+  Contact: <a href="mailto:dartangion.martin@laverne.edu">dartangion.martin@laverne.edu</a> &amp; <a href="mailto:david.aguilar@laverne.edu">david.aguilar@laverne.edu</a>
+  <div class="footer-social">
+    <!-- 11/25/25 D.Martin NEW: Social media links (TABLE 0 #22) -->
+    Connect:
+    <a href="mailto:(!!! YOUR_EMAIL_HERE !!!)">Email</a>
+    <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://x.com/" target="_blank" rel="noopener">X (Twitter)</a>
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</footer>
+
+
+</main>
+</body>
+</html>
